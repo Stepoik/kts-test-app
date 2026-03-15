@@ -52,7 +52,7 @@ fun CourseItem(
             course.cover,
             contentDescription = course.title,
             modifier = Modifier
-                .size(MaterialTheme.dimens.sizes.image)
+                .size(MaterialTheme.dimens.sizes.imageSmall)
                 .clip(MaterialTheme.shapes.extraSmall)
         )
         HorizontalSpacer(MaterialTheme.dimens.paddings.md)

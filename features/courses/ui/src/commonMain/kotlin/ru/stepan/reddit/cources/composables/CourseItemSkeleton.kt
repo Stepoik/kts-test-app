@@ -30,7 +30,7 @@ fun CourseItemSkeleton(modifier: Modifier = Modifier) {
     Row(modifier) {
         SkeletonBox(
             modifier = Modifier
-                .size(MaterialTheme.dimens.sizes.image)
+                .size(MaterialTheme.dimens.sizes.imageSmall)
                 .clip(MaterialTheme.shapes.extraSmall)
         )
 

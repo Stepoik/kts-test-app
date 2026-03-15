@@ -18,7 +18,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import org.jetbrains.compose.resources.stringResource
 import ru.stepan.reddit.uikit.components.HorizontalSpacer
@@ -54,9 +53,9 @@ private fun ProfileScreen(component: MainProfileComponent, state: ProfileScreenS
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AsyncImage(
                     state.avatar, contentDescription = state.fullName,
-                    modifier = Modifier.size(80.dp)
+                    modifier = Modifier.size(MaterialTheme.dimens.sizes.imageLarge)
                 )
-                HorizontalSpacer(10.dp)
+                HorizontalSpacer(MaterialTheme.dimens.paddings.md)
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(state.followersCount.toString(), fontWeight = FontWeight.SemiBold)
                     Text(
@@ -83,7 +82,7 @@ private fun ProfileScreen(component: MainProfileComponent, state: ProfileScreenS
 private fun ProfileInfoRow(title: String, value: Long) {
     Row {
         Text(value.toString(), fontWeight = FontWeight.SemiBold)
-        HorizontalSpacer(8.dp)
+        HorizontalSpacer(MaterialTheme.dimens.paddings.sm)
         Text(title, color = MaterialTheme.colorScheme.onBackground.copy(0.6f))
     }
 }

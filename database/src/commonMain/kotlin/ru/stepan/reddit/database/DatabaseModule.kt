@@ -9,7 +9,7 @@ val databaseModule = module {
     includes(platformModule)
 
     single { getRoomDatabase(get()) }
-    single { get<AppDatabase>().getCoursesDao() }
-    single { get<AppDatabase>().getReviewsDao() }
-    single { get<AppDatabase>().getUsersDao() }
+    factory { get<AppDatabase>().getCoursesDao() }
+    factory { get<AppDatabase>().getReviewsDao() }
+    factory { get<AppDatabase>().getUsersDao() }
 }

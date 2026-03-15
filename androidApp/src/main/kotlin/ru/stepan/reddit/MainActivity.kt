@@ -16,8 +16,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        val rootComponent = retainedComponent {
-            rootComponentFactory.create(defaultComponentContext())
+        val rootComponent = retainedComponent { context ->
+            rootComponentFactory.create(context)
         }
         setContent {
             App(rootComponent)

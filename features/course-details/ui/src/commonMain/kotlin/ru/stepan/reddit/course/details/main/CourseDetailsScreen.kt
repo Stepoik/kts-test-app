@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.charlex.compose.htmltext.material.HtmlText
 import org.jetbrains.compose.resources.stringResource
@@ -118,7 +117,7 @@ private fun SummaryBlock(course: FullCourseVO, modifier: Modifier = Modifier) {
 
 @Composable
 private fun AcquiredSkillsBlock(acquiredSkills: List<String>, modifier: Modifier = Modifier) {
-    Column(modifier.padding(horizontal = 20.dp)) {
+    Column(modifier.padding(horizontal = MaterialTheme.dimens.paddings.xl)) {
         Text(
             stringResource(Res.string.acquired_skills),
             style = MaterialTheme.typography.titleLarge
@@ -139,7 +138,7 @@ private fun AcquiredSkillsBlock(acquiredSkills: List<String>, modifier: Modifier
 
 @Composable
 private fun AboutBlock(description: String, modifier: Modifier = Modifier) {
-    Column(modifier.padding(horizontal = 20.dp)) {
+    Column(modifier.padding(horizontal = MaterialTheme.dimens.paddings.xl)) {
         Text(stringResource(Res.string.about_course), style = MaterialTheme.typography.titleLarge)
         VerticalSpacer(MaterialTheme.dimens.paddings.lg)
         HtmlText(text = description)
