@@ -4,5 +4,5 @@ import org.koin.dsl.module
 import ru.stepan.reddit.core.data.CoreQualifiers
 
 val profileDataModule = module {
-    single<ProfileRepository> { ProfileRepositoryImpl(get(CoreQualifiers.AUTHORIZED_KTOR_CLIENT)) }
+    factory<ProfileRepository> { ProfileRepositoryImpl(get(CoreQualifiers.AUTHORIZED_KTOR_CLIENT)) }
 }

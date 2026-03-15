@@ -23,7 +23,7 @@ internal fun authorizedKtorClient(clientFactory: StepikOAuthClientFactory): Http
                 loadTokens {
                     val client = clientFactory.getOrCreate()
                     val tokens = client.tokens.value ?: return@loadTokens null
-                    if (Clock.System.now().epochSeconds > (tokens.accessToken.expiresAt ?: 0)) return@loadTokens null
+                    if (client.isExpired(tokens.accessToken)) return@loadTokens null
                     tokens.toBearer()
                 }
 
