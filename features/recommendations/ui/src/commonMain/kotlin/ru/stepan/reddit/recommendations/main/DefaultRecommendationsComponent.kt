@@ -7,6 +7,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
 import ru.stepan.reddit.core.ui.decompose.BaseScreenComponent
 import ru.stepan.reddit.cources.list.CourseListComponent
+import ru.stepan.reddit.cources.list.CoursesLoader
 import ru.stepan.reddit.courses.api.CoursesRepository
 
 class DefaultRecommendationsComponent(
@@ -20,9 +21,12 @@ class DefaultRecommendationsComponent(
     RecommendationsComponentState.serializer()
 ) {
     private val courseListComponent =
-        courseListComponentFactory.create(childContext("course_list")) {
-            coursesRepository.getRecommendations(it)
-        }
+        courseListComponentFactory.create(
+            componentContext = childContext("course_list"),
+            coursesLoader = CoursesLoader(saveToCache = true) {
+                coursesRepository.getRecommendations(page = it, saveToCache = true)
+            }
+        )
 
     init {
         courseListComponent.loadInitial()

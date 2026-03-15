@@ -21,10 +21,11 @@ class GetFullCoursesUseCase(
     private val userRepository: UserRepository
 ) {
     suspend fun execute(
+        saveToCache: Boolean,
         courseLoader: CourseLoader
     ): Result<FullCoursePage> = withContext(Dispatchers.Default) {
         val coursesPage = courseLoader.invoke().getOrElse { return@withContext Result.failure(it) }
-        val fullCourses = getFullCourses(coursesPage.courses)
+        val fullCourses = getFullCourses(coursesPage.courses, saveToCache)
         fullCourses.map {
             FullCoursePage(
                 courses = it,
@@ -33,16 +34,16 @@ class GetFullCoursesUseCase(
         }
     }
 
-    private suspend fun getFullCourses(courses: List<Course>): Result<List<FullCourse>> {
+    private suspend fun getFullCourses(courses: List<Course>, saveToCache: Boolean): Result<List<FullCourse>> {
         val reviewsIds = courses.map { it.reviewId }
         val authorsIds = courses.flatMap { it.authors }
         return coroutineScope {
             val reviewsJob = async {
-                reviewRepository.getReviews(reviewsIds)
+                reviewRepository.getReviews(reviewsIds, saveToCache)
             }
 
             val authorsJob = async {
-                userRepository.getAuthors(authorsIds)
+                userRepository.getUsers(authorsIds, saveToCache)
             }
             val reviews = reviewsJob.await().getOrElse { return@coroutineScope Result.failure(it) }
             val authors = authorsJob.await().getOrElse { return@coroutineScope Result.failure(it) }

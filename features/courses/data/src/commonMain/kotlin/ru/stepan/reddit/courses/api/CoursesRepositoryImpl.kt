@@ -1,71 +1,86 @@
 package ru.stepan.reddit.courses.api
 
-import io.ktor.client.HttpClient
-import io.ktor.client.call.body
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.withContext
-import ru.stepan.reddit.core.common.result.coroutinesRunCatching
-import ru.stepan.reddit.core.data.network.listParameters
 import ru.stepan.reddit.core.data.network.models.nextPage
-import ru.stepan.reddit.courses.api.dtos.GetCoursesResponse
-import ru.stepan.reddit.courses.api.dtos.GetRecommendationsResponse
-import ru.stepan.reddit.courses.api.dtos.SearchResultsResponse
+import ru.stepan.reddit.courses.api.datasources.CoursesKtorDataSource
 import ru.stepan.reddit.courses.api.mappers.toDomain
+import ru.stepan.reddit.courses.api.mappers.toEntity
 import ru.stepan.reddit.courses.api.models.Course
 import ru.stepan.reddit.courses.api.models.CoursePage
+import ru.stepan.reddit.database.daos.CoursesDao
 
 class CoursesRepositoryImpl(
-    private val httpClient: HttpClient
+    private val ktorDataSource: CoursesKtorDataSource,
+    private val coursesDao: CoursesDao
 ) : CoursesRepository {
-    override suspend fun getRecommendations(page: Int): Result<CoursePage> =
-        withContext(Dispatchers.IO) {
-            coroutinesRunCatching {
-                val body =
-                    httpClient.get("course-recommendations").body<GetRecommendationsResponse>()
-                val courses = getCoursesByIds(body.courses.flatMap { it.courses })
-                CoursePage(nextPage = body.meta.nextPage, courses = courses)
+    override suspend fun getRecommendations(page: Int, saveToCache: Boolean): Result<CoursePage> {
+        val recommendationsResult = ktorDataSource.getRecommendations(page)
+        return recommendationsResult.fold(
+            onSuccess = { response ->
+                getCoursesByIds(
+                    ids = response.courses.flatMap { it.courses },
+                    saveToCache = saveToCache
+                ).map {
+                    CoursePage(courses = it, nextPage = response.meta.nextPage)
+                }
+            },
+            onFailure = {
+                val coursesFromCache = coursesDao.getAllCourses()
+                if (coursesFromCache.isEmpty()) {
+                    return Result.failure(it)
+                }
+                val domainCourses = coursesFromCache.map { it.toDomain() }
+                return Result.success(CoursePage(domainCourses, nextPage = null))
             }
-        }
+        )
+    }
 
     override suspend fun findCourses(
         query: String,
         page: Int
-    ): Result<CoursePage> = withContext(Dispatchers.IO) {
-        coroutinesRunCatching {
-            val body = httpClient.get("search-results") {
-                parameter(
-                    "order",
-                    "conversion_rate__none,rating__none,quality__none,paid_weight__none,search_boost__none"
-                )
-                parameter("is_popular", true)
-                parameter("is_public", true)
-                parameter("query", query)
-                parameter("page", page)
-                parameter("type", "course")
-            }.body<SearchResultsResponse>()
-
-            val courses = getCoursesByIds(body.searchResults.map { it.course })
-            CoursePage(
-                nextPage = body.meta.nextPage,
-                courses = courses
-            )
-        }
+    ): Result<CoursePage> {
+        return ktorDataSource.findCourses(query = query, page = page).fold(
+            onSuccess = { response ->
+                getCoursesByIds(
+                    ids = response.searchResults.map { it.course },
+                    saveToCache = false
+                ).map {
+                    CoursePage(courses = it, nextPage = response.meta.nextPage)
+                }
+            },
+            onFailure = {
+                return Result.failure(it)
+            }
+        )
     }
 
     override suspend fun getCourseById(id: Long): Result<Course> {
         return runCatching {
-            getCoursesByIds(listOf(id)).first()
+            getCoursesByIds(ids = listOf(id), saveToCache = false).getOrThrow().first()
         }
     }
 
-    private suspend fun getCoursesByIds(ids: List<Long>): List<Course> {
-        val body = httpClient.get("courses") {
-            listParameters("ids[]", ids)
-        }.body<GetCoursesResponse>()
-        return body.courses.map { it.toDomain() }
+    private suspend fun getCoursesByIds(
+        ids: List<Long>,
+        saveToCache: Boolean
+    ): Result<List<Course>> {
+        val coursesResult = ktorDataSource.getCoursesByIds(ids)
+        return coursesResult.fold(
+            onSuccess = { response ->
+                if (saveToCache) {
+                    val entities = response.courses.map { it.toEntity() }
+                    coursesDao.clearAndUpsert(entities.reversed())
+                }
+                Result.success(response.courses.map { it.toDomain() })
+            },
+            onFailure = { error ->
+                val cached = coursesDao.getCoursesByIds(ids)
 
+                if (cached.isNotEmpty()) {
+                    Result.success(cached.map { it.toDomain() })
+                } else {
+                    Result.failure(error)
+                }
+            }
+        )
     }
 }

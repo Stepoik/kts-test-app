@@ -5,6 +5,7 @@ import dev.lokksmith.client.request.flow.AuthFlow
 import dev.lokksmith.client.request.flow.AuthFlowResultProvider
 import dev.lokksmith.client.request.flow.authFlowResult
 import dev.lokksmith.client.request.flow.authorizationCode.AuthorizationCodeFlow
+import dev.lokksmith.client.request.flow.confirmAuthFlowResultConsumed
 import dev.lokksmith.client.request.parameter.Scope
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
@@ -23,7 +24,9 @@ internal class DefaultLoginComponent(
 ), LoginComponent {
     init {
         componentScope.launch {
-            stepikOAuthClientFactory.getOrCreate().authFlowResult.collect(::onResult)
+            stepikOAuthClientFactory.getOrCreate().apply {
+                authFlowResult.collect(::onResult)
+            }
         }
     }
 
@@ -37,9 +40,10 @@ internal class DefaultLoginComponent(
         }
     }
 
-    private fun onResult(result: AuthFlowResultProvider.Result) {
+    private suspend fun onResult(result: AuthFlowResultProvider.Result) {
         when (result) {
             is AuthFlowResultProvider.Result.Success -> {
+                stepikOAuthClientFactory.getOrCreate().confirmAuthFlowResultConsumed()
                 onAuthorized()
                 updateState { it.copy(status = LoginStatus.WAITING_FOR_LOGIN) }
             }

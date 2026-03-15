@@ -55,7 +55,7 @@ class DefaultCourseListComponent(
     private fun loadCourses(page: Int, replace: Boolean) {
         loadNextJob?.cancel()
         loadNextJob = componentScope.launch {
-            getFullCoursesUseCase.execute {
+            getFullCoursesUseCase.execute(coursesLoader.saveToCache) {
                 coursesLoader.getCourses(page)
             }.onSuccess {
                 onLoaded(it, replace)
