@@ -140,7 +140,8 @@ data class Dimens(
         val lg: Dp,
         val xl: Dp,
         val xxl: Dp,
-        val xxxl: Dp
+        val xxxl: Dp,
+        val xxxxl: Dp
     )
 
     data class Sizes(
@@ -158,7 +159,8 @@ val MobileDimens = Dimens(
         lg = 16.dp,
         xl = 20.dp,
         xxl = 24.dp,
-        xxxl = 32.dp
+        xxxl = 32.dp,
+        xxxxl = 40.dp
     ),
     sizes = Dimens.Sizes(
         image = 40.dp,

@@ -10,9 +10,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.stringResource
 import ru.stepan.reddit.cources.composables.CourseList
 import ru.stepan.reddit.cources.composables.CourseListSkeleton
@@ -25,7 +25,7 @@ import testapp.features.recommendations.ui.generated.resources.reload
 
 @Composable
 fun RecommendationsScreen(component: RecommendationsComponent) {
-    val state = component.state.collectAsState().value.asScreenState()
+    val state = component.state.collectAsStateWithLifecycle().value.asScreenState()
 
     Scaffold { paddingValues ->
         PullToRefreshBox(

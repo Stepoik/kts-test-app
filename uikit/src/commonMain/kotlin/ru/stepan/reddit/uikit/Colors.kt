@@ -64,6 +64,9 @@ val StepikLightColorScheme = lightColorScheme(
     surfaceContainerHigh = StepikSurfaceContainerHighLight,
     surfaceContainerHighest = StepikSurfaceContainerHighestLight,
 
+    primaryFixed = Color(0xFF282B41),
+    onPrimaryFixed = Color.White,
+
     outline = StepikGray300,
 
     error = Color(0xFFB00020),
@@ -97,6 +100,9 @@ val StepikDarkColorScheme = darkColorScheme(
     surfaceContainer = StepikSurfaceContainerDark,
     surfaceContainerHigh = StepikSurfaceContainerHighDark,
     surfaceContainerHighest = StepikSurfaceContainerHighestDark,
+
+    primaryFixed = Color(0xFF282B41),
+    onPrimaryFixed = Color.White,
 
     outline = Color(0xFF444444),
 

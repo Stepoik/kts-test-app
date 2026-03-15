@@ -22,19 +22,29 @@ class DefaultCourseDetailsComponent(
         onLoadCourse()
     }
 
-    fun onLoadCourse() {
+    override fun onRefresh() {
+        onLoadCourse()
+    }
+
+    private fun onLoadCourse() {
         if (state.value.isLoading) return
 
-        updateState { it.copy(isLoading = true) }
+        updateState { it.copy(isLoading = true, error = null, course = null) }
         componentScope.launch {
-            coursesRepository.getCourseById(courseId).onSuccess { course ->
-                updateState {
-                    it.copy(
-                        isLoading = false,
-                        course = course.toFullCourseVO()
-                    )
+            coursesRepository.getCourseById(courseId)
+                .onSuccess { course ->
+                    updateState {
+                        it.copy(
+                            isLoading = false,
+                            course = course.toFullCourseVO()
+                        )
+                    }
                 }
-            }
+                .onFailure {
+                    updateState {
+                        it.copy(error = Unit, isLoading = false)
+                    }
+                }
         }
     }
 

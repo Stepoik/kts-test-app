@@ -1,7 +1,6 @@
 package ru.stepan.reddit
 
 import android.app.Application
-import dev.lokksmith.Lokksmith
 import dev.lokksmith.SingletonLokksmithProvider
 import dev.lokksmith.createLokksmith
 import io.github.aakira.napier.DebugAntilog
@@ -13,7 +12,9 @@ import ru.stepan.reddit.umbrella.umbrellaModule
 class StepikApp : Application() {
     override fun onCreate() {
         super.onCreate()
-        Napier.base(DebugAntilog())
+        if (BuildConfig.DEBUG) {
+            Napier.base(DebugAntilog(defaultTag = "Stepik"))
+        }
 
         SingletonLokksmithProvider.set(createLokksmith(this))
 
