@@ -59,6 +59,10 @@ class CoursesRepositoryImpl(
         }
     }
 
+    override suspend fun getCoursesByIds(ids: List<Long>): Result<List<Course>> {
+        return getCoursesByIds(ids = ids, saveToCache = false)
+    }
+
     private suspend fun getCoursesByIds(
         ids: List<Long>,
         saveToCache: Boolean

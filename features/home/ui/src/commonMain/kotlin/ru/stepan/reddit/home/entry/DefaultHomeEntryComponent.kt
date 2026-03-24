@@ -27,17 +27,20 @@ import ru.stepan.reddit.course.details.entry.CourseDetailsEntryComponent
 import ru.stepan.reddit.profile.entry.ProfileEntryComponent
 import ru.stepan.reddit.recommendations.entry.RecommendationsEntryComponent
 import ru.stepan.reddit.search.entry.SearchEntryComponent
+import ru.stepan.reddit.uikit.icons.FavoriteFilled
 import ru.stepan.reddit.uikit.icons.Home
 import ru.stepan.reddit.uikit.icons.Icons
 import ru.stepan.reddit.uikit.icons.Person
 import ru.stepan.reddit.uikit.icons.Search
+import ru.stepan.reddit.usercourses.entry.UserCoursesEntryComponent
 
 class DefaultHomeEntryComponent(
     componentContext: ComponentContext,
     private val recommendationsComponentFactory: RecommendationsEntryComponent.Factory,
     private val searchComponentFactory: SearchEntryComponent.Factory,
     private val courseDetailsComponentFactory: CourseDetailsEntryComponent.Factory,
-    private val profileComponentFactory: ProfileEntryComponent.Factory
+    private val profileComponentFactory: ProfileEntryComponent.Factory,
+    private val userCoursesComponentFactory: UserCoursesEntryComponent.Factory
 ) : HomeEntryComponent(componentContext) {
     private val navigation = StackNavigation<Config>()
     private val stack = childStack(
@@ -80,6 +83,12 @@ class DefaultHomeEntryComponent(
                     componentContext = componentContext
                 )
             )
+
+            is Config.UserCourses -> Child.UserCourses(
+                component = userCoursesComponentFactory.create(
+                    componentContext = componentContext
+                )
+            )
         }
     }
 
@@ -91,6 +100,7 @@ class DefaultHomeEntryComponent(
                     onNavigateSearch = { navigation.pushToFront(Config.Search) },
                     onNavigateRecommendations = { navigation.pushToFront(Config.Recommendations) },
                     onNavigateProfile = { navigation.pushToFront(Config.Profile) },
+                    onNavigateUserCourses = { navigation.pushToFront(Config.UserCourses) },
                     stack = stack
                 )
             }
@@ -104,6 +114,7 @@ class DefaultHomeEntryComponent(
                     is Child.Search -> instance.component.Render()
                     is Child.CourseDetails -> instance.component.Render()
                     is Child.Profile -> instance.component.Render()
+                    is Child.UserCourses -> instance.component.Render()
                 }
             }
         }
@@ -121,6 +132,9 @@ class DefaultHomeEntryComponent(
         data class CourseDetails(val courseId: Long) : Config()
 
         @Serializable
+        object UserCourses : Config()
+
+        @Serializable
         object Profile : Config()
     }
 
@@ -129,6 +143,7 @@ class DefaultHomeEntryComponent(
         class Search(val component: SearchEntryComponent) : Child()
         class CourseDetails(val component: CourseDetailsEntryComponent) : Child()
         class Profile(val component: ProfileEntryComponent) : Child()
+        class UserCourses(val component: UserCoursesEntryComponent) : Child()
     }
 
     class Factory : HomeEntryComponent.Factory, KoinComponent {
@@ -149,6 +164,7 @@ private fun BottomNavigation(
     onNavigateRecommendations: () -> Unit,
     onNavigateSearch: () -> Unit,
     onNavigateProfile: () -> Unit,
+    onNavigateUserCourses: () -> Unit = {},
     stack: Value<ChildStack<*, DefaultHomeEntryComponent.Child>>
 ) {
     val activeChild = stack.subscribeAsState().value.active.instance
@@ -165,10 +181,15 @@ private fun BottomNavigation(
                 activeChild is DefaultHomeEntryComponent.Child.Search
             ),
             NavigationItem(
+                Icons.FavoriteFilled,
+                onNavigateUserCourses,
+                activeChild is DefaultHomeEntryComponent.Child.UserCourses
+            ),
+            NavigationItem(
                 Icons.Person,
                 onNavigateProfile,
                 activeChild is DefaultHomeEntryComponent.Child.Profile
-            )
+            ),
         )
     }
     NavigationBar {

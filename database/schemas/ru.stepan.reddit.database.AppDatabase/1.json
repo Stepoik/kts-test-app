@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "b37b9e27ba2ce4a72a0fb956246641c4",
+    "identityHash": "f6a5840095537b5cac0399b411e62c42",
     "entities": [
       {
         "tableName": "courses",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `summary` TEXT NOT NULL, `description` TEXT NOT NULL, `acquired_skills` TEXT NOT NULL, `cover` TEXT NOT NULL, `owner` INTEGER NOT NULL, `authors` TEXT NOT NULL, `review_id` INTEGER NOT NULL, `is_in_wishlist` INTEGER NOT NULL, `display_price` TEXT NOT NULL, `display_discount_price` TEXT, `learners_count` INTEGER NOT NULL, `time_to_complete_seconds` INTEGER, `with_certificate` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `title` TEXT NOT NULL, `summary` TEXT NOT NULL, `description` TEXT NOT NULL, `acquired_skills` TEXT NOT NULL, `cover` TEXT NOT NULL, `owner` INTEGER NOT NULL, `authors` TEXT NOT NULL, `review_id` INTEGER NOT NULL, `is_in_wishlist` INTEGER NOT NULL, `display_price` TEXT NOT NULL, `display_discount_price` TEXT, `learners_count` INTEGER NOT NULL, `time_to_complete_seconds` INTEGER, `with_certificate` INTEGER NOT NULL, `progress` TEXT, `is_enabled` INTEGER NOT NULL, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -95,6 +95,17 @@
             "columnName": "with_certificate",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "progress",
+            "columnName": "progress",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isEnabled",
+            "columnName": "is_enabled",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -161,7 +172,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b37b9e27ba2ce4a72a0fb956246641c4')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f6a5840095537b5cac0399b411e62c42')"
     ]
   }
 }

@@ -9,4 +9,6 @@ interface CoursesRepository {
     suspend fun findCourses(query: String, page: Int): Result<CoursePage>
 
     suspend fun getCourseById(id: Long): Result<Course>
+
+    suspend fun getCoursesByIds(ids: List<Long>): Result<List<Course>>
 }
