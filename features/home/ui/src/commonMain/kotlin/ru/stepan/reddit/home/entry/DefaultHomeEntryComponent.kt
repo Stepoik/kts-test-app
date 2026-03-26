@@ -24,17 +24,20 @@ import kotlinx.serialization.Serializable
 import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
 import ru.stepan.reddit.course.details.entry.CourseDetailsEntryComponent
+import ru.stepan.reddit.profile.entry.ProfileEntryComponent
 import ru.stepan.reddit.recommendations.entry.RecommendationsEntryComponent
 import ru.stepan.reddit.search.entry.SearchEntryComponent
 import ru.stepan.reddit.uikit.icons.Home
 import ru.stepan.reddit.uikit.icons.Icons
+import ru.stepan.reddit.uikit.icons.Person
 import ru.stepan.reddit.uikit.icons.Search
 
 class DefaultHomeEntryComponent(
     componentContext: ComponentContext,
     private val recommendationsComponentFactory: RecommendationsEntryComponent.Factory,
     private val searchComponentFactory: SearchEntryComponent.Factory,
-    private val courseDetailsComponentFactory: CourseDetailsEntryComponent.Factory
+    private val courseDetailsComponentFactory: CourseDetailsEntryComponent.Factory,
+    private val profileComponentFactory: ProfileEntryComponent.Factory
 ) : HomeEntryComponent(componentContext) {
     private val navigation = StackNavigation<Config>()
     private val stack = childStack(
@@ -71,6 +74,12 @@ class DefaultHomeEntryComponent(
                     courseId = config.courseId
                 )
             )
+
+            is Config.Profile -> Child.Profile(
+                component = profileComponentFactory.create(
+                    componentContext = componentContext
+                )
+            )
         }
     }
 
@@ -81,6 +90,7 @@ class DefaultHomeEntryComponent(
                 BottomNavigation(
                     onNavigateSearch = { navigation.pushToFront(Config.Search) },
                     onNavigateRecommendations = { navigation.pushToFront(Config.Recommendations) },
+                    onNavigateProfile = { navigation.pushToFront(Config.Profile) },
                     stack = stack
                 )
             }
@@ -93,6 +103,7 @@ class DefaultHomeEntryComponent(
                     is Child.Recommendations -> instance.component.Render()
                     is Child.Search -> instance.component.Render()
                     is Child.CourseDetails -> instance.component.Render()
+                    is Child.Profile -> instance.component.Render()
                 }
             }
         }
@@ -108,12 +119,16 @@ class DefaultHomeEntryComponent(
 
         @Serializable
         data class CourseDetails(val courseId: Long) : Config()
+
+        @Serializable
+        object Profile : Config()
     }
 
     sealed class Child {
         class Recommendations(val component: RecommendationsEntryComponent) : Child()
         class Search(val component: SearchEntryComponent) : Child()
         class CourseDetails(val component: CourseDetailsEntryComponent) : Child()
+        class Profile(val component: ProfileEntryComponent) : Child()
     }
 
     class Factory : HomeEntryComponent.Factory, KoinComponent {
@@ -133,6 +148,7 @@ fun Modifier.paddingBottomWithConsume(paddingValues: PaddingValues): Modifier {
 private fun BottomNavigation(
     onNavigateRecommendations: () -> Unit,
     onNavigateSearch: () -> Unit,
+    onNavigateProfile: () -> Unit,
     stack: Value<ChildStack<*, DefaultHomeEntryComponent.Child>>
 ) {
     val activeChild = stack.subscribeAsState().value.active.instance
@@ -147,6 +163,11 @@ private fun BottomNavigation(
                 Icons.Search,
                 onNavigateSearch,
                 activeChild is DefaultHomeEntryComponent.Child.Search
+            ),
+            NavigationItem(
+                Icons.Person,
+                onNavigateProfile,
+                activeChild is DefaultHomeEntryComponent.Child.Profile
             )
         )
     }

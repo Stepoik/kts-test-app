@@ -70,7 +70,7 @@ private fun SearchCourses(component: MainSearchComponent, state: MainSearchState
             else -> {
                 if (state.courses.isEmpty()) {
                     EmptyCourses(
-                        onReload = component::onLoadNext,
+                        onReload = component::onRefresh,
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {

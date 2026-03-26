@@ -9,6 +9,7 @@ kotlin {
             implementation(projects.features.recommendations.entry)
             implementation(projects.features.search.entry)
             implementation(projects.features.courseDetails.entry)
+            implementation(projects.features.profile.entry)
             implementation(projects.core.ui.compose)
             implementation(projects.uikit)
 

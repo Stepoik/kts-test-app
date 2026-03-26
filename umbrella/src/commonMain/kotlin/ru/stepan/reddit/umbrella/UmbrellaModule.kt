@@ -6,9 +6,12 @@ import ru.stepan.reddit.core.data.coreDataModule
 import ru.stepan.reddit.cources.coursesUiModule
 import ru.stepan.reddit.course.details.courseDetailsUiModule
 import ru.stepan.reddit.courses.api.coursesDataModule
+import ru.stepan.reddit.database.databaseModule
 import ru.stepan.reddit.home.homeModule
 import ru.stepan.reddit.onboarding.onboardingDataModule
 import ru.stepan.reddit.onboarding.onboardingUiModule
+import ru.stepan.reddit.profile.api.profileDataModule
+import ru.stepan.reddit.profile.profileUiModule
 import ru.stepan.reddit.recommendations.recommendationsUiModule
 import ru.stepan.reddit.root.rootEntryModule
 import ru.stepan.reddit.search.searchUiModule
@@ -27,6 +30,9 @@ val umbrellaModule = module {
         recommendationsUiModule,
         searchUiModule,
         courseDetailsUiModule,
-        coreDataModule
+        profileUiModule,
+        profileDataModule,
+        coreDataModule,
+        databaseModule
     )
 }

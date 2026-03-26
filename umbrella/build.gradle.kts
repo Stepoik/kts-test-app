@@ -7,6 +7,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.koin.core)
             implementation(projects.core.data)
+            implementation(projects.database)
 
             implementation(projects.features.auth.ui)
 
@@ -15,6 +16,10 @@ kotlin {
 
             implementation(projects.features.courses.ui)
             implementation(projects.features.courses.data)
+
+            implementation(projects.features.profile.ui)
+            implementation(projects.features.profile.data)
+
 
             implementation(projects.features.courseDetails.ui)
 

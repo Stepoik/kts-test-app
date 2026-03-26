@@ -6,6 +6,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
@@ -13,6 +14,7 @@ import ru.stepan.reddit.core.ui.compose.SerializableTextFieldValue
 import ru.stepan.reddit.core.ui.compose.text
 import ru.stepan.reddit.core.ui.decompose.BaseScreenComponent
 import ru.stepan.reddit.cources.list.CourseListComponent
+import ru.stepan.reddit.cources.list.CoursesLoader
 import ru.stepan.reddit.courses.api.CoursesRepository
 
 @OptIn(FlowPreview::class)
@@ -26,9 +28,13 @@ class DefaultMainSearchComponent(
     MainSearchState(),
     MainSearchState.serializer()
 ) {
-    private val courseComponent = courseListComponentFactory.create(childContext("courses")) {
-        coursesRepository.findCourses(query = state.value.searchQuery.text, page = it)
-    }
+    private val courseComponent =
+        courseListComponentFactory.create(
+            componentContext = childContext("courses"),
+            coursesLoader = CoursesLoader(saveToCache = false) {
+                coursesRepository.findCourses(query = state.value.searchQuery.text, page = it)
+            }
+        )
 
     init {
         courseComponent.loadInitial()

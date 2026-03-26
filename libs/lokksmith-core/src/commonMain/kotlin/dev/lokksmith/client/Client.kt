@@ -437,7 +437,6 @@ private constructor(
                 refreshToken = response.refreshToken,
                 idToken = response.idToken ?: tokens.idToken,
             )
-
         updateSnapshot { copy(tokens = refreshedTokens) }
 
         return refreshedTokens

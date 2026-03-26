@@ -40,6 +40,7 @@ include(":core:data")
 include(":core:common")
 
 include(":uikit")
+include(":database")
 
 include(":features:auth:ui")
 include(":features:auth:entry")
