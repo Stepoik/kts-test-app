@@ -27,7 +27,7 @@ abstract class BaseMVIScreenComponent<S : Any, E, A, IA>(
         }
     }
 
-    protected fun sendAction(action: IA) {
+    protected fun sendInternalAction(action: IA) {
         componentScope.launch(Dispatchers.Default) {
             mutex.withLock {
                 onAction(action)

@@ -61,9 +61,11 @@ class DefaultUserCoursesComponent(
         componentScope.launch {
             getFullUserCoursesUseCase.execute(1)
                 .onSuccess {
-                    sendAction(InternalUserCoursesAction.CoursesLoaded(it, forceLoad = true))
+                    val action = InternalUserCoursesAction.CoursesLoaded(it, forceLoad = true)
+                    sendInternalAction(action)
                 }.onFailure {
-                    sendAction(InternalUserCoursesAction.CoursesLoadingError(it, forceLoad = true))
+                    val action = InternalUserCoursesAction.CoursesLoadingError(it, forceLoad = true)
+                    sendInternalAction(action)
                 }
         }
     }
@@ -72,9 +74,11 @@ class DefaultUserCoursesComponent(
         componentScope.launch {
             getFullUserCoursesUseCase.execute(nextPage)
                 .onSuccess {
-                    sendAction(InternalUserCoursesAction.CoursesLoaded(it, forceLoad = false))
+                    val action = InternalUserCoursesAction.CoursesLoaded(it, forceLoad = false)
+                    sendInternalAction(action)
                 }.onFailure {
-                    sendAction(InternalUserCoursesAction.CoursesLoadingError(it, forceLoad = false))
+                    val action = InternalUserCoursesAction.CoursesLoadingError(it, forceLoad = false)
+                    sendInternalAction(action)
                 }
         }
     }
