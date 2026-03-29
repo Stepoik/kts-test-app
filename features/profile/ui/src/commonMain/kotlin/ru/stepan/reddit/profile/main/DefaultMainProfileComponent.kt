@@ -1,6 +1,7 @@
 package ru.stepan.reddit.profile.main
 
 import com.arkivanov.decompose.ComponentContext
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
@@ -36,6 +37,7 @@ class DefaultMainProfileComponent(
             profileRepository.getProfile().onSuccess { profile ->
                 updateState { profile.toScreenState() }
             }.onFailure {
+                Napier.e(it.message.orEmpty(), it)
                 updateState { ProfileScreenState.Error() }
             }
         }

@@ -90,7 +90,10 @@ private fun UserCoursesList(
     } else {
         val lazyState = rememberLazyListState()
         LaunchedEffect(Unit) {
-            snapshotFlow { courses.size - (lazyState.layoutInfo.visibleItemsInfo.size + lazyState.firstVisibleItemIndex) }.collect {
+            snapshotFlow {
+                val lastVisibleItem = (lazyState.layoutInfo.visibleItemsInfo.size + lazyState.firstVisibleItemIndex)
+                courses.size - lastVisibleItem
+            }.collect {
                 if (it <= LOAD_NEXT_THRESHOLD) {
                     onLoadNext()
                 }

@@ -1,4 +1,4 @@
-package ru.stepan.reddit
+package ru.stepan.stepik
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.arkivanov.decompose.defaultComponentContext
 import com.arkivanov.decompose.retainedComponent
 import org.koin.android.ext.android.getKoin
+import ru.stepan.reddit.App
 import ru.stepan.reddit.root.entry.RootEntryComponent
 
 class MainActivity : ComponentActivity() {

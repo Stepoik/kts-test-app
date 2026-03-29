@@ -4,6 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("com.android.kotlin.multiplatform.library")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("io.gitlab.arturbosch.detekt")
 }
 
 kotlin {
@@ -30,3 +31,5 @@ kotlin {
 kotlin {
     jvmToolchain(17)
 }
+
+configureDetekt()

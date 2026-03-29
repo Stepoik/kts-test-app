@@ -6,6 +6,6 @@ import androidx.datastore.preferences.core.Preferences
 
 fun dataStore(context: Context): DataStore<Preferences> {
     return createDataStore(
-        producePath = { context.filesDir.resolve(dataStoreFileName).absolutePath }
+        producePath = { context.filesDir.resolve(DATASTORE_FILENAME).absolutePath }
     )
 }
