@@ -3,6 +3,8 @@ package ru.stepan.reddit.core.ui.decompose.mvi
 import com.arkivanov.decompose.ComponentContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.KSerializer
 import ru.stepan.reddit.core.ui.decompose.BaseScreenComponent
 
@@ -15,9 +17,21 @@ abstract class BaseMVIScreenComponent<S : Any, E, A, IA>(
 ) : MVIScreenComponent<S, E, A>,
     BaseScreenComponent<S, E>(componentContext, initialState, serializer) {
 
+    private val mutex = Mutex()
+
     override fun sendAction(action: A) {
         componentScope.launch(Dispatchers.Default) {
-            onAction(actionMapper.invoke(action))
+            mutex.withLock {
+                onAction(actionMapper.invoke(action))
+            }
+        }
+    }
+
+    protected fun sendAction(action: IA) {
+        componentScope.launch(Dispatchers.Default) {
+            mutex.withLock {
+                onAction(action)
+            }
         }
     }
 
