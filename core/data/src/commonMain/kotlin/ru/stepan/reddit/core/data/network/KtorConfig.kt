@@ -51,6 +51,7 @@ fun <T : HttpClientEngineConfig> HttpClientConfig<T>.commonConfig() {
 
         handleResponseExceptionWithRequest { exception, _ ->
             Napier.e(tag = "HTTP CLIENT", message = "HTTP Exception: $exception")
+            throw NetworkError(exception.message ?: "")
         }
     }
 

@@ -18,6 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import org.jetbrains.compose.resources.stringResource
 import ru.stepan.reddit.uikit.components.HorizontalSpacer
@@ -30,7 +31,7 @@ import testapp.features.profile.ui.generated.resources.subscribers
 
 @Composable
 fun ProfileScreen(component: MainProfileComponent) {
-    when (val state = component.state.collectAsState().value) {
+    when (val state = component.state.collectAsStateWithLifecycle().value) {
         is ProfileScreenState.Loading -> {}
         is ProfileScreenState.Loaded -> {
             ProfileScreen(component, state)

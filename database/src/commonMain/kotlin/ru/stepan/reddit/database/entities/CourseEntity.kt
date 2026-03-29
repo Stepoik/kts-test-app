@@ -35,5 +35,9 @@ data class CourseEntity(
     @ColumnInfo("time_to_complete_seconds")
     val timeToCompleteSeconds: Long?,
     @ColumnInfo("with_certificate")
-    val withCertificate: Boolean
+    val withCertificate: Boolean,
+    @ColumnInfo("progress")
+    val progress: String?,
+    @ColumnInfo("is_enabled")
+    val isEnabled: Boolean
 )

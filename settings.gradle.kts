@@ -80,3 +80,9 @@ include(":features:profile:data")
 
 include(":libs:lokksmith-compose")
 include(":libs:lokksmith-core")
+
+include(":features:user-courses:entry")
+include(":features:user-courses:ui")
+include(":features:user-courses:api")
+include(":features:user-courses:data")
+include(":features:user-courses:domain")

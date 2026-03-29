@@ -1,0 +1,8 @@
+<resources>
+    <string name="closed_by_authors">Закрыт авторами</string>
+    <string name="continue">Продолжить</string>
+    <string name="active_courses">Активные курсы</string>
+    <string name="empty_courses">У вас пока нет начатых курсов</string>
+    <string name="unknown_error">Неизвестая ошибка</string>
+    <string name="network_error">Ошибка сети</string>
+</resources>

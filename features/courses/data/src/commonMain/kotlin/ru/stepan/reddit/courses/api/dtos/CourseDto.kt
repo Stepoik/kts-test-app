@@ -34,5 +34,9 @@ data class CourseDto(
     @SerialName("description")
     val description: String,
     @SerialName("acquired_skills")
-    val acquiredSkills: List<String>
+    val acquiredSkills: List<String>,
+    @SerialName("progress")
+    val progress: String?,
+    @SerialName("is_enabled")
+    val isEnabled: Boolean
 )
