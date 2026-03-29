@@ -8,6 +8,7 @@ dependencies {
     implementation(libs.android.multiplatform.library.gradle)
     implementation(libs.kotlin.serialization.gradle)
     implementation(libs.compose.compiler.gradle)
+    implementation(libs.detekt.gradle)
 
     implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
 }

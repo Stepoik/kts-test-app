@@ -31,6 +31,11 @@ internal val KtorJson = Json {
     ignoreUnknownKeys = true
 }
 
+@Suppress("MagicNumber")
+internal val CLIENT_ERROR_STATUSES = 400..499
+@Suppress("MagicNumber")
+internal val SERVER_ERROR_STATUSES = 500..599
+
 fun <T : HttpClientEngineConfig> HttpClientConfig<T>.commonConfig() {
     defaultRequest {
         url(KtorConfiguration.DEFAULT_URL)
@@ -41,16 +46,17 @@ fun <T : HttpClientEngineConfig> HttpClientConfig<T>.commonConfig() {
     HttpResponseValidator {
         validateResponse { response ->
             val statusCode = response.status
-            if (statusCode.value in 400..499) {
+            if (statusCode.value in CLIENT_ERROR_STATUSES) {
                 throw NetworkError("Client error ${statusCode.value}")
             }
-            if (statusCode.value >= 500) {
+            if (statusCode.value in SERVER_ERROR_STATUSES) {
                 throw NetworkError("Server error ${statusCode.value}")
             }
         }
 
         handleResponseExceptionWithRequest { exception, _ ->
             Napier.e(tag = "HTTP CLIENT", message = "HTTP Exception: $exception")
+            throw NetworkError(exception.message.orEmpty())
         }
     }
 

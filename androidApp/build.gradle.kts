@@ -1,14 +1,16 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.crashlytics)
+    alias(libs.plugins.gms)
 }
 
 android {
-    namespace = "ru.stepan.reddit"
+    namespace = "ru.stepan.stepik"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "ru.stepan.reddit"
+        applicationId = "ru.stepan.stepik"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -30,7 +32,13 @@ android {
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
     compileOptions {
@@ -46,10 +54,15 @@ kotlin {
 dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.uiToolingPreview)
-    implementation(libs.napier)
+    implementation(libs.aakira.napier)
     implementation(libs.koin.android)
     implementation(libs.decompose.core)
     implementation(libs.compose.components.resources)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
+    implementation(platform(libs.firebase.bom))
+
+    debugImplementation(libs.leakcanary.android)
 
     implementation(projects.libs.lokksmithCore)
     implementation(projects.features.root.entry)

@@ -13,7 +13,7 @@ class CoursesRepositoryImpl(
     private val coursesDao: CoursesDao
 ) : CoursesRepository {
     override suspend fun getRecommendations(page: Int, saveToCache: Boolean): Result<CoursePage> {
-        val recommendationsResult = ktorDataSource.getRecommendations(page)
+        val recommendationsResult = ktorDataSource.getRecommendations()
         return recommendationsResult.fold(
             onSuccess = { response ->
                 getCoursesByIds(
@@ -57,6 +57,10 @@ class CoursesRepositoryImpl(
         return runCatching {
             getCoursesByIds(ids = listOf(id), saveToCache = false).getOrThrow().first()
         }
+    }
+
+    override suspend fun getCoursesByIds(ids: List<Long>): Result<List<Course>> {
+        return getCoursesByIds(ids = ids, saveToCache = false)
     }
 
     private suspend fun getCoursesByIds(

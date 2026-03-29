@@ -7,6 +7,7 @@ import dev.lokksmith.client.request.flow.authFlowResult
 import dev.lokksmith.client.request.flow.authorizationCode.AuthorizationCodeFlow
 import dev.lokksmith.client.request.flow.confirmAuthFlowResultConsumed
 import dev.lokksmith.client.request.parameter.Scope
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
@@ -49,6 +50,8 @@ internal class DefaultLoginComponent(
             }
 
             is AuthFlowResultProvider.Result.Error -> {
+                Napier.e(result.message.orEmpty(), IllegalStateException())
+                stepikOAuthClientFactory.getOrCreate().confirmAuthFlowResultConsumed()
                 updateState { it.copy(status = LoginStatus.WAITING_FOR_LOGIN) }
             }
 

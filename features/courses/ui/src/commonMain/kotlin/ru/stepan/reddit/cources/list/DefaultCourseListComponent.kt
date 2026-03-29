@@ -1,6 +1,7 @@
 package ru.stepan.reddit.cources.list
 
 import com.arkivanov.decompose.ComponentContext
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
@@ -23,7 +24,7 @@ class DefaultCourseListComponent(
     private var loadNextJob: Job? = null
 
     override fun onLike(id: Long) {
-
+        Napier.e("Like not implemented", NotImplementedError())
     }
 
     override fun onRefresh() {
@@ -77,6 +78,7 @@ class DefaultCourseListComponent(
     }
 
     private fun onError(throwable: Throwable) {
+        Napier.e(throwable.message.orEmpty(), throwable)
         updateState {
             it.copy(
                 isLoading = false,

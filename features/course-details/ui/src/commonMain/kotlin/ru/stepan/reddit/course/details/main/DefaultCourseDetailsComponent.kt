@@ -1,6 +1,7 @@
 package ru.stepan.reddit.course.details.main
 
 import com.arkivanov.decompose.ComponentContext
+import io.github.aakira.napier.Napier
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.parameter.parametersOf
@@ -41,6 +42,7 @@ class DefaultCourseDetailsComponent(
                     }
                 }
                 .onFailure {
+                    Napier.e(it.message.orEmpty(), it)
                     updateState {
                         it.copy(error = Unit, isLoading = false)
                     }

@@ -15,7 +15,7 @@ fun createDataStore(
     produceFile = { producePath().toPath() },
 )
 
-internal const val dataStoreFileName = "pulse.preferences_pb"
+internal const val DATASTORE_FILENAME = "pulse.preferences_pb"
 
 fun <T> MutablePreferences.setIfNotExists(key: Key<T>, value: T) {
     if (!contains(key)) {

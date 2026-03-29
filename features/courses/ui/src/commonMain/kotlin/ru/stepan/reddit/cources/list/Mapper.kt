@@ -35,6 +35,7 @@ private fun Double.round(decimals: Int): Double {
     return (this * offset).roundToInt() / offset
 }
 
+@Suppress("MagicNumber")
 private fun Int.formatThousands(): String {
     return if (this >= 1000) {
         val thousands = this / 1000
@@ -47,6 +48,7 @@ private fun Int.formatThousands(): String {
     } else toString()
 }
 
+@Suppress("MagicNumber")
 private fun Long.secondsToHours(): Int {
     return (this / 3600).toInt()
 }

@@ -1,3 +1,4 @@
+import gradle.kotlin.dsl.accessors._3f2e7138ce988e0b570b862a1a34dfd5.detekt
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,6 +7,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.compose")
+    id("io.gitlab.arturbosch.detekt")
 }
 
 kotlin {
@@ -47,3 +49,5 @@ kotlin {
 kotlin {
     jvmToolchain(17)
 }
+
+configureDetekt()

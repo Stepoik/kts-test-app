@@ -22,7 +22,9 @@ fun CourseDto.toDomain(): Course {
         learnersCount = learnersCount,
         timeToCompleteSeconds = timeToComplete,
         withCertificate = withCertificate,
-        acquiredSkills = acquiredSkills
+        acquiredSkills = acquiredSkills,
+        progress = progress,
+        isEnabled = isEnabled
     )
 }
 
@@ -42,7 +44,9 @@ fun CourseEntity.toDomain(): Course {
         learnersCount = learnersCount,
         timeToCompleteSeconds = timeToCompleteSeconds,
         withCertificate = withCertificate,
-        acquiredSkills = acquiredSkills.split(LISTS_SEPARATOR)
+        acquiredSkills = acquiredSkills.split(LISTS_SEPARATOR),
+        progress = progress,
+        isEnabled = isEnabled
     )
 }
 
@@ -62,6 +66,8 @@ fun CourseDto.toEntity(): CourseEntity {
         learnersCount = learnersCount,
         timeToCompleteSeconds = timeToComplete,
         withCertificate = withCertificate,
-        acquiredSkills = acquiredSkills.joinToString(LISTS_SEPARATOR)
+        acquiredSkills = acquiredSkills.joinToString(LISTS_SEPARATOR),
+        progress = progress,
+        isEnabled = isEnabled
     )
 }

@@ -38,3 +38,7 @@ kotlin {
         }
     }
 }
+
+tasks.named("detekt") {
+    enabled = false
+}

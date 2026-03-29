@@ -19,7 +19,7 @@ kotlin {
             implementation(libs.ktor.serialization.json)
             implementation(libs.ktor.content.negotiation)
             implementation(libs.koin.core)
-            implementation(libs.napier)
+            implementation(libs.aakira.napier)
         }
 
         iosMain.dependencies {

@@ -20,6 +20,8 @@ kotlin {
             implementation(projects.features.profile.ui)
             implementation(projects.features.profile.data)
 
+            implementation(projects.features.userCourses.ui)
+            implementation(projects.features.userCourses.data)
 
             implementation(projects.features.courseDetails.ui)
 

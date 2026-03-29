@@ -9,3 +9,7 @@ kotlin {
         }
     }
 }
+
+detekt {
+    config.from("$projectDir/uikit-detekt.yml")
+}

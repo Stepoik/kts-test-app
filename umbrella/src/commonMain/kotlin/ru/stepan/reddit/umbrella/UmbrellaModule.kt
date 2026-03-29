@@ -16,6 +16,8 @@ import ru.stepan.reddit.recommendations.recommendationsUiModule
 import ru.stepan.reddit.root.rootEntryModule
 import ru.stepan.reddit.search.searchUiModule
 import ru.stepan.reddit.splash.splashModule
+import ru.stepan.reddit.usercourses.api.userCoursesDataModule
+import ru.stepan.reddit.usercourses.userCoursesUiModule
 
 val umbrellaModule = module {
     includes(
@@ -32,6 +34,8 @@ val umbrellaModule = module {
         courseDetailsUiModule,
         profileUiModule,
         profileDataModule,
+        userCoursesDataModule,
+        userCoursesUiModule,
         coreDataModule,
         databaseModule
     )

@@ -15,5 +15,7 @@ data class Course(
     val displayDiscountPrice: String?,
     val learnersCount: Int,
     val timeToCompleteSeconds: Long?,
-    val withCertificate: Boolean
+    val withCertificate: Boolean,
+    val progress: String?,
+    val isEnabled: Boolean
 )

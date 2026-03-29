@@ -20,7 +20,7 @@ import ru.stepan.reddit.courses.api.models.CoursePage
 class CoursesKtorDataSource(
     private val httpClient: HttpClient
 ) {
-    suspend fun getRecommendations(page: Int): Result<GetRecommendationsResponse> = coroutinesRunCatching {
+    suspend fun getRecommendations(): Result<GetRecommendationsResponse> = coroutinesRunCatching {
         httpClient.get("course-recommendations").body<GetRecommendationsResponse>()
     }
 
